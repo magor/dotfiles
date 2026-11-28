@@ -51,8 +51,13 @@
             }
           ];
           # Docked with the lid already closed (boot, hotplug): go straight to the panel-off profile.
+          # A script, not an inline `sh -c '...'`: kanshi re-escapes exec args and mangled the
+          # `&&` ("kanshictl switch ...: No such file or directory").
           profile.exec = [
-            "${pkgs.bash}/bin/sh -c '${pkgs.gnugrep}/bin/grep -qs closed /proc/acpi/button/lid/*/state && ${pkgs.kanshi}/bin/kanshictl switch thinkpad-home-lid-closed'"
+            "${pkgs.writeShellScript "kanshi-lid-closed" ''
+              ${pkgs.gnugrep}/bin/grep -qs closed /proc/acpi/button/lid/*/state &&
+                exec ${pkgs.kanshi}/bin/kanshictl switch thinkpad-home-lid-closed
+            ''}"
           ];
         }
         {

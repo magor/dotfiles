@@ -46,6 +46,48 @@
       login.fprintAuth = false;
     };
 
+  # Wake from suspend with the lid closed (power button sits under the lid): let the Logitech
+  # Unifying receiver (mouse) and the Intel Bluetooth adapter (Corne keyboard) signal remote
+  # wakeup. Only the device's own flag matters; the hubs above it can stay disabled.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c52b", TEST=="power/wakeup", ATTR{power/wakeup}="enabled"
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0033", TEST=="power/wakeup", ATTR{power/wakeup}="enabled"
+  '';
+
+  # ...but only allowlisted Bluetooth devices: BlueZ lets every paired HID device wake the
+  # system by default (e.g. earbuds with media buttons wake it when taken out of the case).
+  # BlueZ has no config option for this, so set WakeAllowed over D-Bus each time bluetoothd
+  # starts (covers newly paired devices after the next restart/boot).
+  systemd.services.bluetooth-wake-allowlist =
+    let
+      wakeAllowed = [
+        "F4:30:05:EA:D1:E6" # Corne
+      ];
+      busctl = "${pkgs.systemd}/bin/busctl";
+    in
+    {
+      description = "Allow Bluetooth wakeup only for allowlisted devices";
+      after = [ "bluetooth.service" ];
+      partOf = [ "bluetooth.service" ];
+      wantedBy = [ "bluetooth.service" ];
+      serviceConfig.Type = "oneshot";
+      script = ''
+        # The adapter object appears a moment after bluetoothd claims its bus name.
+        for _ in $(seq 30); do
+          ${busctl} introspect org.bluez /org/bluez/hci0 >/dev/null 2>&1 && break
+          sleep 1
+        done
+        allow=" ${lib.concatMapStringsSep " " (lib.replaceStrings [ ":" ] [ "_" ]) wakeAllowed} "
+        for dev in $(${busctl} --list tree org.bluez | grep -E '^/org/bluez/hci[0-9]+/dev_[0-9A-F_]+$'); do
+          mac=''${dev##*/dev_}
+          [[ $allow == *" $mac "* ]] && value=true || value=false
+          # Only HID devices expose WakeAllowed; the rest fail here and are skipped.
+          ${busctl} set-property org.bluez "$dev" org.bluez.Device1 WakeAllowed b $value \
+            2>/dev/null && echo "$mac WakeAllowed=$value" || true
+        done
+      '';
+    };
+
   boot.loader.timeout = 3;
 
   # Pass TRIM through LUKS, otherwise fstrim.timer is a no-op.
