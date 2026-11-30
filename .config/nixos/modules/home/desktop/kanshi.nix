@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   config = {
@@ -106,6 +106,12 @@
           ];
         }
       ];
+    };
+
+    # Home Manager rewrites the config but leaves the running kanshi on the old one; reload it.
+    systemd.user.services.kanshi = {
+      Unit.X-Reload-Triggers = [ config.xdg.configFile."kanshi/config".source ];
+      Service.ExecReload = "${pkgs.kanshi}/bin/kanshictl reload";
     };
   };
 }
