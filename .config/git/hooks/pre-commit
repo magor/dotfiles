@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Pre-commit hook for the dotfiles repo (public!). Enabled via:
+#   git config core.hooksPath ~/.config/git/hooks
+# Bypass in an emergency with `git commit --no-verify`.
+set -uo pipefail
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+fail=0
+
+# 1. Everything under the sops secrets dir must be encrypted.
+while IFS= read -r -d '' f; do
+  case "$f" in
+    .config/nixos/secrets/*) ;;
+    *) continue ;;
+  esac
+  if ! git show ":$f" | grep -q 'ENC\[AES256_GCM'; then
+    echo "pre-commit: $f is staged but not sops-encrypted (run: sops -e -i $f)" >&2
+    fail=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+# 2. Scan the staged diff for credentials.
+if command -v gitleaks >/dev/null; then
+  gitleaks=(gitleaks)
+else
+  echo "pre-commit: gitleaks not on PATH, falling back to nix shell (slow)" >&2
+  gitleaks=(nix shell nixpkgs#gitleaks -c gitleaks)
+fi
+if ! "${gitleaks[@]}" git --pre-commit --staged --redact --no-banner .; then
+  echo "pre-commit: gitleaks reported possible secrets (false positive? add the fingerprint to ~/.gitleaksignore)" >&2
+  fail=1
+fi
+
+exit $fail

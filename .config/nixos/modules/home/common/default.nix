@@ -57,6 +57,8 @@
       unzip
       just
       tig
+      # used by the dotfiles pre-commit hook (~/.config/git/hooks/pre-commit)
+      gitleaks
 
       byobu
       tmux
