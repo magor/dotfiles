@@ -41,7 +41,6 @@
     networkmanagerapplet
     nautilus
     corefonts
-    wlsunset
     feh
     nwg-look
     wofi

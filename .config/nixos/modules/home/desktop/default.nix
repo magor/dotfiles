@@ -84,7 +84,23 @@ in
     ];
 
     programs = {
-      noctalia.enable = true;
+      noctalia = {
+        enable = true;
+        settings = {
+          # night light via wlr-gamma-control (replaces wlsunset)
+          nightlight = {
+            enabled = true;
+            temperature_day = 6500;
+            temperature_night = 4000;
+          };
+          # manual coordinates (Brno); also feeds weather and theme auto mode
+          location = {
+            auto_locate = false;
+            latitude = 49.2;
+            longitude = 16.6;
+          };
+        };
+      };
       alacritty = {
         enable = true;
       };
