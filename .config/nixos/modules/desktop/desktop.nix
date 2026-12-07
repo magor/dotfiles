@@ -18,7 +18,15 @@
 
   programs = {
     hyprland.enable = true;
-    firefox.enable = true;
+    firefox = {
+      enable = true;
+      # Applied to all profiles via autoconfig (no per-profile paths needed).
+      # VA-API H.264 encode for WebRTC (Meet etc.); VP8/VP9 still encode in software.
+      preferences = {
+        "media.hardware-video-encoding.enabled" = true;
+        "media.webrtc.hw.h264.enabled" = true;
+      };
+    };
   };
 
   environment.systemPackages = with pkgs; [
