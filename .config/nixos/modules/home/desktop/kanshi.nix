@@ -62,7 +62,7 @@
         }
         {
           # Never auto-matched (thinkpad-home wins); reached via kanshictl switch from the
-          # lid binds in hypr/binds.conf or the exec above.
+          # lid binds in hypr/binds.lua or the exec above.
           profile.name = "thinkpad-home-lid-closed";
           profile.outputs = [
             {

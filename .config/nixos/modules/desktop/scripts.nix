@@ -11,7 +11,7 @@
       fi
 
       msg='☣️ NOTE ☣️: Clicking with Mouse or Pressing ENTER will have NO function'
-      keybinds=$(cat ~/.config/hypr/binds.conf | grep -E '^bind')
+      keybinds=$(grep -E '^ *hl\.bind' ~/.config/hypr/binds.lua)
 
       # replace #modifier with SUPER in the displayed keybinds for rofi
       display_keybinds=$(echo "$keybinds" | sed 's/\$modifier/SUPER/g')

@@ -6,7 +6,7 @@
 }:
 
 let
-  # Single source for shell session + Hyprland (hypr/env.conf).
+  # Single source for shell session + Hyprland (hypr/env.lua).
   # https://nixos.wiki/wiki/Wayland#Electron_and_Chromium
   # https://nixos.wiki/wiki/Visual_Studio_Code#Wayland
   sessionEnv = {
@@ -25,8 +25,8 @@ in
     home.sessionVariables = sessionEnv;
 
     #wayland.windowManager.hyprland.enable = true;
-    xdg.configFile."hypr/env.conf".text =
-      lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "env = ${k},${v}") sessionEnv) + "\n";
+    xdg.configFile."hypr/env.lua".text =
+      lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: ''hl.env("${k}", "${v}")'') sessionEnv) + "\n";
 
     xdg.mimeApps = {
       enable = true;
@@ -124,7 +124,7 @@ in
     };
 
     # Hyprland runs without UWSM, so nothing activates graphical-session.target (which refuses
-    # manual start) and kanshi/udiskie/syncthingtray never start. Started from hypr/autostart.conf.
+    # manual start) and kanshi/udiskie/syncthingtray never start. Started from hypr/autostart.lua.
     systemd.user.targets.hyprland-session = {
       Unit = {
         Description = "Hyprland compositor session";
