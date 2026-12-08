@@ -5,28 +5,23 @@
   ...
 }:
 
-let
-  # Single source for shell session + Hyprland (hypr/env.lua).
-  # https://nixos.wiki/wiki/Wayland#Electron_and_Chromium
-  # https://nixos.wiki/wiki/Visual_Studio_Code#Wayland
-  sessionEnv = {
-    NIXOS_OZONE_WL = "1";
-    OPENER = "xdg-open";
-    XCURSOR_SIZE = "24";
-    GDK_SCALE = "2"; # scale xwayland apps
-    HYPRCURSOR_THEME = "rose-pine-hyprcursor";
-    HYPRCURSOR_SIZE = "28";
-  };
-in
 {
   imports = [ ./kanshi.nix ];
 
   config = {
-    home.sessionVariables = sessionEnv;
+    # Hyprland inherits these too: it's started from ~/.zlogin, after zsh sourced hm-session-vars.
+    # https://nixos.wiki/wiki/Wayland#Electron_and_Chromium
+    # https://nixos.wiki/wiki/Visual_Studio_Code#Wayland
+    home.sessionVariables = {
+      NIXOS_OZONE_WL = "1";
+      OPENER = "xdg-open";
+      XCURSOR_SIZE = "24";
+      GDK_SCALE = "2"; # scale xwayland apps
+      HYPRCURSOR_THEME = "rose-pine-hyprcursor";
+      HYPRCURSOR_SIZE = "28";
+    };
 
     #wayland.windowManager.hyprland.enable = true;
-    xdg.configFile."hypr/env.lua".text =
-      lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: ''hl.env("${k}", "${v}")'') sessionEnv) + "\n";
 
     xdg.mimeApps = {
       enable = true;
