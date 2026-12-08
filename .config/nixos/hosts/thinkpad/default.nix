@@ -80,13 +80,16 @@
   # flash won the A/B (2026-11-01) vs bpfland/lavd: tightest tail latency, same throughput.
   # "-I -1": flash defaults to a 32 us idle-resume QoS on every CPU, which blocks
   # C6/C8/C10 (170-230 us) and burns battery at idle.
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_flash";
-    extraArgs = [
-      "-I"
-      "-1"
-    ];
+    config = {
+      default_sched = "scx_flash";
+      default_mode = "Auto";
+      scheds.scx_flash.auto_mode = [
+        "-I"
+        "-1"
+      ];
+    };
   };
 
   # After resume the EC leaves the MMIO package PL1 at 12 W while DYTC's MSR PL1 says
@@ -154,9 +157,7 @@
     portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland;
   };
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=300M
-  '';
+  services.journald.settings.Journal.SystemMaxUse = "300M";
 
   # Do NOT change this value
   # unless you have manually inspected all the changes it would make to your configuration,
