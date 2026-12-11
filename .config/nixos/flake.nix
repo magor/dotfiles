@@ -169,6 +169,7 @@
             ./modules/home/desktop
             ./modules/home/dev
             ./modules/home/backup-doc.nix
+            ./modules/home/kb-tasks.nix
             ./modules/home/thinkpad.nix
           ];
         };
