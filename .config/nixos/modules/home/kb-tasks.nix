@@ -1,7 +1,9 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 # kb-tasks: scheduled shell + Claude tasks defined as markdown notes in the KB (`~/doc/**/tasks/*.md`).
 # Code: ~/dev/kb-tasks (README there describes the task format). Adding a task = writing a note, no rebuild.
+# The code runs straight from the working tree: edits apply on the next tick, no rebuild. Only a new Python
+# dependency needs a rebuild (add it to `python` below and to pyproject.toml).
 # Enable only on the ThinkPad (same node as backup-doc.nix; results get committed by the hourly KB backup).
 #
 #   kb-tasks list                       # tasks, last/next run
@@ -10,9 +12,12 @@
 #   journalctl --user -u kb-tasks.service -e
 
 let
-  repo = "path:/home/mirek/dev/kb-tasks"; # path: – run the working tree, not only committed files
+  # a string, not a Nix path: not copied to the store, read live at run time
+  src = "${config.home.homeDirectory}/dev/kb-tasks";
+  python = pkgs.python3.withPackages (ps: [ ps.pyyaml ]);
   kb-tasks = pkgs.writeShellScriptBin "kb-tasks" ''
-    exec ${pkgs.nix}/bin/nix run "${repo}" -- "$@"
+    export PYTHONPATH=${src}''${PYTHONPATH:+:$PYTHONPATH}
+    exec ${python}/bin/python -m kb_tasks "$@"
   '';
   # tasks run shell (`pre`, `when`) and `claude`; give them a sane PATH
   runtimePath = pkgs.lib.makeBinPath (
@@ -47,7 +52,8 @@ in
       TimeoutStartSec = "6h"; # tasks run sequentially, each has its own timeout
       # claude comes from the system profile (modules/ai.nix)
       Environment = [ "PATH=${runtimePath}:/etc/profiles/per-user/mirek/bin:/run/current-system/sw/bin" ];
-      ExecStart = "${kb-tasks}/bin/kb-tasks tick";
+      # after resume the network is often still down: wait up to 2 min, otherwise skip the tick (no failure)
+      ExecStart = "${kb-tasks}/bin/kb-tasks tick --wait-online 120";
     };
   };
 
