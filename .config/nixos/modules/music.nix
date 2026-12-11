@@ -38,7 +38,9 @@
     fluidsynth
     helm
     hydrogen
-    neural-amp-modeler-lv2
+    # Disabled: 0.2.3 fails to build with CMake 4.5 (invalid `source_group(<name> <dir> FILES ...)`).
+    # Not needed for now; re-enable once fixed in nixpkgs.
+    # neural-amp-modeler-lv2
     pavucontrol
     playerctl
     qjackctl
