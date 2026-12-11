@@ -15,6 +15,9 @@
   services = {
     syncthing.cluster.folders = [ "doc" ];
 
+    # Always-on Claude Code session in ~/claude, reachable from claude.ai/code
+    claude-remote.enable = true;
+
     fwupd.enable = true;
     thermald.enable = true;
     smartd.enable = true;

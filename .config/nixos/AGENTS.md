@@ -23,7 +23,7 @@ This file provides instructions for agents operating within the NixOS configurat
 - **Dry Run**: `sudo nixos-rebuild dry-activate --flake .`
 - **VM Test**: `nixos-rebuild build-vm --flake .#<hostname>`
 - **Expression Testing**: `nix repl -f .` then `:lf .` and `outputs.nixosConfigurations.thinkpad.config.services`.
-- **Formatting**: `nix fmt`.
+- **Formatting**: `nix fmt <file>...` on the files you changed only. Never run bare `nix fmt`: it reformats the whole tree and pollutes the diff with unrelated changes.
 
 ## Code Style & Conventions
 

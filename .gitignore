@@ -4,3 +4,8 @@
 /venv
 /*.iml
 *.local
+
+# Claude Code: login token, session history, remote-control workdir
+/.claude/
+/.claude.json
+/claude/
