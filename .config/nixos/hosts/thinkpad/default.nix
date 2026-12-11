@@ -114,6 +114,15 @@
     '';
   };
 
+  services.syncthing.cluster.folders = [
+    "doc"
+    "dl"
+    "config"
+    "pics"
+    "plugins"
+    "whipped-like-cream-mira"
+    "whipped-like-cream-vinc"
+  ];
   # Don't sync on battery or over the phone hotspot.
   services.syncthing.gate = {
     enable = true;
