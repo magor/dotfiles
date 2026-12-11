@@ -112,7 +112,12 @@
       };
       syncthing = {
         enable = false; # service is managed by syncthing module on system level
-        tray.enable = true;
+        tray = {
+          enable = true;
+          # TODO: drop once nixos-26.11 has syncthingtray-minimal cached again; Hydra build
+          # failed (syncthingconnector tests, 2026-12-05) so it compiled from source.
+          package = pkgs.unstable.syncthingtray-minimal;
+        };
       };
     };
 
