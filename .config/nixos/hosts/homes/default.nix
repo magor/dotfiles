@@ -13,6 +13,8 @@
   zramSwap.enable = true;
 
   services = {
+    syncthing.cluster.folders = [ "doc" ];
+
     fwupd.enable = true;
     thermald.enable = true;
     smartd.enable = true;

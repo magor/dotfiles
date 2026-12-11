@@ -17,6 +17,7 @@ let
     shathak.id = "YPHNXGF-F5TMVFX-77NFEY6-27KLT5B-5I45UDD-KH62IMR-OFQG2ZC-GMHW5QW";
     nixodeos.id = "O3NAEZY-VZ6DW6Q-AU2SAYC-UN7U3ZM-CVL2ALA-W2WJ4SV-XNLXPV5-7RZNGAC";
     thinkpad.id = "ZPSYR7E-P7CHBN3-CAHWPD4-GTWVPMO-XBK2QZI-TYZZ3WF-XPONK4F-V7YXLAT";
+    homes.id = "Q2WFASJ-WHLHAIU-UBZXDIN-FE3CQQK-EKI3ZAO-6VNR3IG-UFSTPWY-X3EY7Q4";
     vinc = {
       id = "UKTGNSR-6N3C3XF-SRETELO-VDVPNAW-A7WAQRE-M4BEL4I-EEG3XJK-3AUOGAK";
       name = "5L4DHX2-NB (vinc)";
@@ -35,7 +36,10 @@ let
     doc = {
       id = "ypk6z-ngiwu";
       path = "${home}/doc";
-      peers = desktops ++ [ "nixodeos" ];
+      peers = desktops ++ [
+        "nixodeos"
+        "homes"
+      ];
       # .stignore is not synced; syncthing-init writes it on every host from here.
       ignorePatterns = [
         "/.git"

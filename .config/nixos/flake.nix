@@ -178,6 +178,7 @@
           modules = [
             ./modules/server
             ./modules/ai.nix
+            ./modules/syncthing.nix
             ./modules/homeassistant.nix
           ];
           homeModules = [
