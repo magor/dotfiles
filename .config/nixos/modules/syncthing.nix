@@ -36,6 +36,13 @@ let
       id = "ypk6z-ngiwu";
       path = "${home}/doc";
       peers = desktops ++ [ "nixodeos" ];
+      # .stignore is not synced; syncthing-init writes it on every host from here.
+      ignorePatterns = [
+        "/.git"
+        "ftp-service/data/etc/pureftpd.passwd"
+        "ftp-service/data/etc/pureftpd.pdb"
+        ".direnv"
+      ];
     };
     dl = {
       id = "ammqs-tyqph";
@@ -185,13 +192,9 @@ in
       # https://wiki.nixos.org/wiki/Syncthing#Disable_default_sync_folder
       systemd.services.syncthing.environment.STNODEFAULTFOLDER = "true"; # Don't create default ~/Sync folder
 
-      # .stignore is not synced, so every peer needs its own copy.
-      home-manager.users.mirek.home.file."doc/.stignore".text = ''
-        /.git
-        ftp-service/data/etc/pureftpd.passwd
-        ftp-service/data/etc/pureftpd.pdb
-        .direnv
-      '';
+      # ~/doc/.stignore used to be a home-manager symlink into the read-only store.
+      # Let home-manager drop it before syncthing-init writes the real file.
+      systemd.services.syncthing-init.after = [ "home-manager-mirek.service" ];
     }
 
     (lib.mkIf cfg.enable {
