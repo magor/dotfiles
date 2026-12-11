@@ -1,6 +1,8 @@
 [user]
-    name = Gajdos, Miroslav
-    email = miroslav.gajdos@chyron.com
+    name = Miroslav Gajdoš
+    email = gajdos.mirek@gmail.com
+[includeIf "gitdir:~/dev/chyron/"]
+    path = ~/.config/git/work.inc
 [push]
     default = simple
 [pull]
