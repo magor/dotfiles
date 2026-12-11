@@ -13,7 +13,8 @@
       support32Bit = true;
     };
     pulse.enable = true;
-    jack.enable = true;
+    # jack.enable is deprecated (sets a global LD_LIBRARY_PATH). JACK apps in
+    # modules/music.nix are wrapped with PipeWire's libjack instead.
   };
 
   # sound/pipewire: rtkit is optional but recommended
