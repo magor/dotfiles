@@ -59,6 +59,11 @@ let
       path = "${home}/sync/pics";
       peers = desktops ++ [ "nixodeos" ];
     };
+    ebooks = {
+      id = "prv9s-t1ayy";
+      path = "${home}/media/ebooks";
+      peers = desktops ++ [ "nixodeos" ];
+    };
     plugins = {
       id = "gwuxa-g7h23";
       path = "${home}/sync/plugins";
@@ -150,6 +155,7 @@ in
       "dl"
       "config"
       "pics"
+      "ebooks"
     ];
     description = "Folders from the cluster catalog in modules/syncthing.nix that this host syncs.";
   };

@@ -119,6 +119,7 @@
     "dl"
     "config"
     "pics"
+    "ebooks"
     "plugins"
     "whipped-like-cream-mira"
     "whipped-like-cream-vinc"
