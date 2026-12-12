@@ -190,7 +190,13 @@ in
               devices = lib.remove self f.peers;
             }
           ) enabledFolders;
-          options.urAccepted = -1; # usage reporting declined
+          options = {
+            urAccepted = -1; # usage reporting declined
+            # Peer addresses are "dynamic"; without these no host can find another.
+            globalAnnounceEnabled = true;
+            localAnnounceEnabled = true;
+            relaysEnabled = true;
+          };
         };
       };
 
