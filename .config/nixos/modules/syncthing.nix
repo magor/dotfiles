@@ -18,10 +18,6 @@ let
     nixodeos.id = "O3NAEZY-VZ6DW6Q-AU2SAYC-UN7U3ZM-CVL2ALA-W2WJ4SV-XNLXPV5-7RZNGAC";
     thinkpad.id = "ZPSYR7E-P7CHBN3-CAHWPD4-GTWVPMO-XBK2QZI-TYZZ3WF-XPONK4F-V7YXLAT";
     homes.id = "Q2WFASJ-WHLHAIU-UBZXDIN-FE3CQQK-EKI3ZAO-6VNR3IG-UFSTPWY-X3EY7Q4";
-    vinc = {
-      id = "UKTGNSR-6N3C3XF-SRETELO-VDVPNAW-A7WAQRE-M4BEL4I-EEG3XJK-3AUOGAK";
-      name = "5L4DHX2-NB (vinc)";
-    };
   };
 
   # Every folder a desktop host may sync. `peers` lists the devices that share it.
@@ -88,7 +84,6 @@ let
       peers = [
         "thinkpad"
         "nixodeos"
-        "vinc"
       ];
     };
   };
